@@ -70,8 +70,15 @@ class ContactController extends AbstractController
         Message $message,
         MailerInterface $mailer
     ) {
+        $bot = $this->getParameter("app.address.bot");
         $email = (new Email())
             ->from(
+                new Address(
+                    $bot["email"],
+                    $message->getName()
+                )
+            )
+            ->replyTo(
                 new Address(
                     $message->getEmail(),
                     $message->getName()

@@ -5,6 +5,26 @@
 
 ## 20/12/2026
 
+### Correction des expéditeurs des mails de contact ✅
+
+- **Incident constaté** : un test du formulaire à 16:43 UTC générait bien
+  trois `SendEmailMessage`, consommés immédiatement par le worker, mais
+  docker-mailserver les rejetait avec `553 Sender address rejected`.
+- **Cause racine** : SMTP est authentifié avec `noreply@yannlo.com`, alors
+  que le premier mail utilisait l'adresse du visiteur dans `From` et que les
+  deux autres utilisaient `bot@yannlo.com`, identité absente du serveur mail.
+- **Correction** : les mails système partent maintenant de
+  `noreply@yannlo.com`. L'adresse du visiteur est conservée en `Reply-To`
+  sur le mail de contact, ce qui permet d'y répondre sans usurper son
+  identité SMTP et sans casser l'alignement SPF/DMARC.
+- **Verrouillage** : un test fonctionnel soumet le formulaire et vérifie
+  les trois mails ; l'environnement de test utilise Messenger `in-memory`
+  et un mailer `null` pour éviter toute dépendance PostgreSQL/SMTP.
+- **Messages historiques** : les six messages actuellement en `failed`
+  contiennent les anciens en-têtes sérialisés. Les relancer ne les corrigera
+  pas ; ils devront être supprimés explicitement ou laissés en l'état, puis
+  remplacés par un nouveau test du formulaire.
+
 ### Correction du hostname SMTP rendu pour le portfolio ✅
 
 - **Cause du bug mail du 19/12** : `infra/vps/render-envs.sh` générait

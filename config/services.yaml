@@ -15,7 +15,7 @@ parameters:
     app.address.contact: 'contact@yannlo.com'
     app.address.bot: {
         "name": "Yann-loïc",
-        "email": 'bot@yannlo.com'
+        "email": 'noreply@yannlo.com'
     }
     
     router.request_context.scheme: 'https'
