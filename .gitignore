@@ -1,3 +1,4 @@
+.worktrees/
 
 ###> symfony/framework-bundle ###
 /.env.local
