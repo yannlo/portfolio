@@ -3,6 +3,26 @@
 > Journal du projet `yannlo.com`. Les mises à jour de GestY sont dans
 > `gesty-project/docs/JOURNAL.md`.
 
+## 20/12/2026
+
+### Extraction de l'infrastructure yannlo hors de GestY ✅
+
+- **Séparation des responsabilités** : les Compose du portfolio et du mail,
+  le snippet Caddy, l'initialisation PostgreSQL `yannlo`, le bootstrap des
+  secrets et la sauvegarde associée sont maintenant versionnés dans ce dépôt
+  sous `infra/vps/`, au lieu d'être portés par `gesty-project`.
+- **Points d'extension mutualisés** : le portfolio s'intègre au noyau via
+  `/srv/proxy/sites-enabled/yannlo.caddy`, `/srv/db/init/20-yannlo.sh` et
+  `/srv/db/tenants.env`. Le script `render-envs.sh` ajoute le mot de passe
+  PostgreSQL sans l'afficher et écrit uniquement les secrets du portfolio.
+- **Documentation active** : `docs/DEPLOY.md` décrit le bootstrap, la mise
+  à jour production, le mail, les sauvegardes et la migration depuis
+  l'ancienne infra centralisée. La migration réelle du VPS reste à exécuter
+  pendant une maintenance contrôlée.
+- **Vérification** : `npm run test:infra` couvre les Compose, le healthcheck
+  du worker Symfony, l'absence de secret interpolé dans le SQL, le rendu des
+  environnements et les artefacts attendus par la sauvegarde.
+
 ## 18/12/2026
 
 ### Production OVH stabilisée ✅

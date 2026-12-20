@@ -1,0 +1,11 @@
+mail.yannlo.com {
+    reverse_proxy roundcube:80
+}
+
+yannlo.com {
+    reverse_proxy portfolio:80
+}
+
+www.yannlo.com {
+    redir https://yannlo.com{uri} permanent
+}

@@ -1,0 +1,62 @@
+name: mail
+
+services:
+  mail:
+    image: ghcr.io/docker-mailserver/docker-mailserver:17.0.0-r2
+    hostname: mail.yannlo.com
+    restart: unless-stopped
+    stop_grace_period: 1m
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "25:25"
+      - "587:587"
+      - "993:993"
+    volumes:
+      - ./data/mail:/var/mail
+      - ./data/state:/var/mail-state
+      - ./data/logs:/var/log/mail
+      - ./data/config:/tmp/docker-mailserver
+      - proxy_caddy_data:/certs:ro
+    environment:
+      SSL_TYPE: manual
+      SSL_CERT_PATH: /certs/caddy/certificates/acme-v02.api.letsencrypt.org-directory/mail.yannlo.com/mail.yannlo.com.crt
+      SSL_KEY_PATH: /certs/caddy/certificates/acme-v02.api.letsencrypt.org-directory/mail.yannlo.com/mail.yannlo.com.key
+      OVERRIDE_HOSTNAME: mail.yannlo.com
+      POSTMASTER_ADDRESS: yann.loic@yannlo.com
+      ENABLE_CLAMAV: 0
+      ENABLE_RSPAMD: 0
+      ENABLE_FAIL2BAN: 1
+      ENABLE_POP3: 0
+      ENABLE_SRS: 0
+      SPOOF_PROTECTION: 1
+      LOG_LEVEL: info
+    networks:
+      mail:
+        aliases:
+          - mail.yannlo.com
+
+  roundcube:
+    image: roundcube/roundcubemail:1.7.7-apache
+    restart: unless-stopped
+    environment:
+      ROUNDCUBEMAIL_DEFAULT_HOST: ssl://mail.yannlo.com
+      ROUNDCUBEMAIL_DEFAULT_PORT: 993
+      ROUNDCUBEMAIL_SMTP_SERVER: tls://mail.yannlo.com
+      ROUNDCUBEMAIL_SMTP_PORT: 587
+      ROUNDCUBEMAIL_PRODUCT_NAME: Webmail
+    volumes:
+      - ./data/roundcube:/var/roundcube
+    networks:
+      - mail
+      - proxy
+
+networks:
+  mail:
+    external: true
+  proxy:
+    external: true
+
+volumes:
+  proxy_caddy_data:
+    external: true

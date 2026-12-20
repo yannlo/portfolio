@@ -35,7 +35,8 @@
     "watch": "encore dev --watch",
     "build": "encore production --progress",
     "lint": "eslint .",
-    "test": "jest"
+    "test": "jest",
+    "test:infra": "bash infra/vps/tests/test-yannlo-infra.sh"
   },
   "browserslist": [
     "> 0.5%",

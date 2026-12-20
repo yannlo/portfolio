@@ -34,3 +34,8 @@ yarn-error.log
 /.phpcs-cache
 /phpcs.xml
 ###< squizlabs/php_codesniffer ###
+
+###> vps infrastructure ###
+/infra/vps/**/.env
+/infra/vps/**/tenants.env
+###< vps infrastructure ###
