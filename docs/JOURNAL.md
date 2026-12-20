@@ -5,6 +5,23 @@
 
 ## 20/12/2026
 
+### Correction du hostname SMTP rendu pour le portfolio ✅
+
+- **Cause du bug mail du 19/12** : `infra/vps/render-envs.sh` générait
+  `MAILER_DSN` avec l'hôte Docker `mail`, alors que le certificat STARTTLS
+  n'est valable que pour `mail.yannlo.com`. Un nouveau bootstrap ou une
+  régénération des secrets pouvait donc réintroduire l'erreur
+  `subjectAltName did not match expected name 'mail'`.
+- **Correction** : le DSN rendu utilise maintenant
+  `mail.yannlo.com:587`, qui reste résolu vers le container mail interne
+  grâce à l'alias Docker tout en correspondant au certificat.
+- **Verrouillage** : `npm run test:infra` vérifie maintenant explicitement
+  que le `.env` rendu utilise ce hostname TLS.
+- **État production au moment de la correction** : le worker Messenger
+  consomme normalement `async`, sans backlog hors `failed` ; les redémarrages
+  horaires correspondent au `--time-limit=3600` configuré. Les trois messages
+  historiques en `failed` sont volontairement conservés sans retry.
+
 ### Extraction de l'infrastructure yannlo hors de GestY ✅
 
 - **Séparation des responsabilités** : les Compose du portfolio et du mail,

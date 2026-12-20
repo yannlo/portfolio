@@ -42,7 +42,7 @@ APP_DEBUG=0
 APP_SECRET=$APP_SECRET
 APP_DOMAIN="yannlo.com"
 DATABASE_URL="postgresql://yannlo:$DB_YANNLO_PASSWORD@postgres:5432/yannlo?serverVersion=16&charset=utf8"
-MAILER_DSN="smtp://noreply@yannlo.com:$MAIL_YANNLO_NOREPLY_PASSWORD@mail:587"
+MAILER_DSN="smtp://noreply@yannlo.com:$MAIL_YANNLO_NOREPLY_PASSWORD@mail.yannlo.com:587"
 MESSENGER_TRANSPORT_DSN="doctrine://default?auto_setup=0"
 EOF
 

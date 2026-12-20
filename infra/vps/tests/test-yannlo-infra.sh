@@ -121,6 +121,8 @@ grep -q '^DATABASE_URL="postgresql://yannlo:' "$tmp/root/yannlo/.env" \
   || fail "rendered DATABASE_URL does not use the yannlo database user"
 grep -q '^MAILER_DSN="smtp://noreply@yannlo.com:' "$tmp/root/yannlo/.env" \
   || fail "rendered MAILER_DSN does not use the yannlo mailbox"
+grep -q '@mail\.yannlo\.com:587"$' "$tmp/root/yannlo/.env" \
+  || fail "rendered MAILER_DSN does not use the TLS certificate hostname"
 
 grep -Fq 'pg_dump -U postgres -Fc yannlo' "$BACKUP_SCRIPT" \
   || fail "backup script does not dump the yannlo database"
